@@ -41,6 +41,11 @@ function sendOrderToWhatsApp() {
     const city = document.getElementById("city").value.trim();
     const pincode = document.getElementById("pincode").value.trim();
 
+    // Customization inputs (Optional)
+    const customBudget = document.getElementById("customBudget") ? document.getElementById("customBudget").value.trim() : "";
+    const colorTheme = document.getElementById("colorTheme") ? document.getElementById("colorTheme").value.trim() : "";
+    const customNotes = document.getElementById("customNotes") ? document.getElementById("customNotes").value.trim() : "";
+
     if (!name || !phone || !address) {
         alert("Please fill your Name, Phone Number, and Address!");
         return;
@@ -63,17 +68,23 @@ function sendOrderToWhatsApp() {
 
     // WhatsApp Message Build
     let message = `*New Order - Misba's Gift Studio*%0A%0A`;
-    message += `*Customer Details:*%0A`;
+    message += `*👤 Customer Details:*%0A`;
     message += `Name: ${name}%0A`;
     message += `Phone: ${phone}%0A`;
     message += `Address: ${address}, ${city} - ${pincode}%0A%0A`;
-    message += `*Ordered Items:*%0A${itemsText}%0A`;
-    message += `*Total Amount:* ₹${total}`;
 
-    // Misba's Gift Studio WhatsApp number
+    // Customization Details
+    message += `*🎨 Customization Details:*%0A`;
+    message += `• Custom Budget: ${customBudget ? '₹' + customBudget : 'Standard Base Price'}%0A`;
+    message += `• Theme / Colors: ${colorTheme || 'Default / Studio Choice'}%0A`;
+    message += `• Custom Notes: ${customNotes || 'None'}%0A%0A`;
+
+    message += `*🛍️ Ordered Items:*%0A${itemsText}%0A`;
+    message += `*💰 Total Amount:* ₹${total}`;
+
+    // WhatsApp Number
     const businessNumber = "919797176639";
     const whatsappUrl = `https://wa.me/${businessNumber}?text=${message}`;
 
-    // Redirect to WhatsApp
     window.open(whatsappUrl, "_blank");
 }
