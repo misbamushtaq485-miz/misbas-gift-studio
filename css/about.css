@@ -1,0 +1,311 @@
+/* ===========================
+   About Banner
+=========================== */
+
+.about-banner{
+
+    height:300px;
+
+    background:#ffd6e7;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.banner-content h1{
+
+    font-size:50px;
+
+    color:#e91e63;
+
+    margin-bottom:15px;
+
+}
+
+.banner-content p{
+
+    font-size:18px;
+
+    color:#555;
+
+}
+
+/* ===========================
+   About Section
+=========================== */
+
+.about-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:50px;
+
+    padding:80px 60px;
+
+    flex-wrap:wrap;
+
+}
+
+.about-image img{
+
+    width:400px;
+
+    border-radius:15px;
+
+}
+
+.about-text{
+
+    max-width:550px;
+
+}
+
+.about-text h2{
+
+    color:#e91e63;
+
+    font-size:38px;
+
+    margin-bottom:20px;
+
+}
+
+.about-text p{
+
+    color:#555;
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+   Mission
+=========================== */
+
+.mission{
+
+    padding:80px 60px;
+
+    background:#fff5f8;
+
+    text-align:center;
+
+}
+
+.mission h2{
+
+    font-size:38px;
+
+    color:#e91e63;
+
+    margin-bottom:20px;
+
+}
+
+.mission p{
+
+    max-width:800px;
+
+    margin:auto;
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+/* ===========================
+   Why Choose Us
+=========================== */
+
+.why-us{
+
+    padding:80px 60px;
+
+    text-align:center;
+
+}
+
+.why-us h2{
+
+    font-size:38px;
+
+    color:#e91e63;
+
+    margin-bottom:40px;
+
+}
+
+.why-grid{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+}
+
+.why-card{
+
+    width:250px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+
+}
+
+.why-card h3{
+
+    color:#e91e63;
+
+    margin-bottom:15px;
+
+}
+
+.why-card p{
+
+    color:#555;
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   Process
+=========================== */
+
+.process{
+
+    padding:80px 60px;
+
+    background:#fff5f8;
+
+    text-align:center;
+
+}
+
+.process h2{
+
+    color:#e91e63;
+
+    font-size:38px;
+
+    margin-bottom:40px;
+
+}
+
+.process-grid{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+}
+
+.step{
+
+    width:220px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+
+}
+
+.step h3{
+
+    color:#e91e63;
+
+    margin-bottom:15px;
+
+}
+
+.step p{
+
+    color:#555;
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   Call To Action
+=========================== */
+
+.cta{
+
+    padding:80px 60px;
+
+    text-align:center;
+
+}
+
+.cta h2{
+
+    color:#e91e63;
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+}
+
+.cta p{
+
+    color:#555;
+
+    margin-bottom:30px;
+
+}
+
+.shop-btn{
+
+    display:inline-block;
+
+    background:#e91e63;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 35px;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+}
+
+.shop-btn:hover{
+
+    background:#c2185b;
+
+}
