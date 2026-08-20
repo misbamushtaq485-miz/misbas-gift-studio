@@ -1,123 +1,79 @@
-/* ===========================
-   Checkout Form + WhatsApp Order
-=========================== */
-
-const checkoutForm = document.querySelector("form");
-const placeOrderButton = document.querySelector(".order-summary button");
-
-placeOrderButton.addEventListener("click", function(event) {
-
-    event.preventDefault();
-
-    const fullName = document.querySelector('input[placeholder="Full Name"]').value.trim();
-    const email = document.querySelector('input[type="email"]').value.trim();
-    const phone = document.querySelector('input[type="tel"]').value.trim();
-    const city = document.querySelector('input[placeholder="City"]').value.trim();
-    const state = document.querySelector('input[placeholder="State"]').value.trim();
-    const pinCode = document.querySelector('input[placeholder="Pin Code"]').value.trim();
-    const address = document.querySelector("textarea").value.trim();
-
-    /* Check empty fields */
-
-    if (
-        fullName === "" ||
-        email === "" ||
-        phone === "" ||
-        city === "" ||
-        state === "" ||
-        pinCode === "" ||
-        address === ""
-    ) {
-        alert("Please fill all billing details.");
-        return;
-    }
-
-    /* Check email */
-
-    if (!email.includes("@")) {
-        alert("Please enter a valid email.");
-        return;
-    }
-
-    /* Check phone */
-
-    if (phone.length !== 10 || isNaN(phone)) {
-        alert("Please enter a valid 10-digit phone number.");
-        return;
-    }
-
-    /* Check PIN */
-
-    if (pinCode.length !== 6 || isNaN(pinCode)) {
-        alert("Please enter a valid 6-digit PIN Code.");
-        return;
-    }
-
-    /* ===========================
-       WhatsApp Order Message
-    =========================== */
-
-    const message = `
-🌸 *NEW ORDER - MISBA'S GIFT STUDIO* 🌸
-
-👤 *Customer Details*
-
-Name: ${fullName}
-Email: ${email}
-Phone: ${phone}
-
-📍 *Delivery Address*
-
-${address}
-${city}, ${state} - ${pinCode}
-
-🛍️ *Order Details*
-
-Customized Frame - ₹799
-Customized Mug - ₹399
-
-💰 *Total: ₹1198*
-
-Please confirm my order. 💕
-`;
-
-    /* ===========================
-       YOUR WHATSAPP NUMBER
-    =========================== */
-
-    const whatsappNumber = "919797176639";
-
-    const whatsappURL =
-        "https://wa.me/" +
-        whatsappNumber +
-        "?text=" +
-        encodeURIComponent(message);
-
-    /* Open WhatsApp */
-
-    window.open(whatsappURL, "_blank");
-
+document.addEventListener("DOMContentLoaded", () => {
+    renderCheckoutSummary();
 });
 
+function renderCheckoutSummary() {
+    const itemsContainer = document.getElementById("order-items-list");
+    const totalElement = document.getElementById("checkout-total-price");
+    
+    // LocalStorage se items fetch karein
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-/* ===========================
-   Input Focus Effect
-=========================== */
+    if (cart.length === 0) {
+        itemsContainer.innerHTML = "<p style='color: #888; margin: 15px 0;'>No items selected</p>";
+        totalElement.textContent = "₹0";
+        return;
+    }
 
-const inputs = document.querySelectorAll("input, textarea");
+    let total = 0;
+    itemsContainer.innerHTML = ""; // Clear purana static content
 
-inputs.forEach(function(input) {
+    cart.forEach(item => {
+        const itemTotal = item.price * (item.quantity || 1);
+        total += itemTotal;
 
-    input.addEventListener("focus", function() {
-
-        this.style.borderColor = "#c2185b";
-
+        const row = document.createElement("p");
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.margin = "10px 0";
+        row.innerHTML = `${item.name} (x${item.quantity || 1}) <span>₹${itemTotal}</span>`;
+        
+        itemsContainer.appendChild(row);
     });
 
-    input.addEventListener("blur", function() {
+    totalElement.textContent = `₹${total}`;
+}
 
-        this.style.borderColor = "#e91e63";
+function sendOrderToWhatsApp() {
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const pincode = document.getElementById("pincode").value.trim();
 
+    if (!name || !phone || !address) {
+        alert("Please fill your Name, Phone Number, and Address!");
+        return;
+    }
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let itemsText = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * (item.quantity || 1);
+        total += itemTotal;
+        itemsText += `• ${item.name} (x${item.quantity || 1}) - ₹${itemTotal}%0A`;
     });
 
-});
+    // WhatsApp Message Build
+    let message = `*New Order - Misba's Gift Studio*%0A%0A`;
+    message += `*Customer Details:*%0A`;
+    message += `Name: ${name}%0A`;
+    message += `Phone: ${phone}%0A`;
+    message += `Address: ${address}, ${city} - ${pincode}%0A%0A`;
+    message += `*Ordered Items:*%0A${itemsText}%0A`;
+    message += `*Total Amount:* ₹${total}`;
+
+    // Misba's Gift Studio WhatsApp number
+    const businessNumber = "919797176639";
+    const whatsappUrl = `https://wa.me/${businessNumber}?text=${message}`;
+
+    // Redirect to WhatsApp
+    window.open(whatsappUrl, "_blank");
+}
